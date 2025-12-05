@@ -1,0 +1,588 @@
+import React, { useState } from 'react';
+import { 
+  Check, 
+  ChevronDown, 
+  ChevronUp, 
+  Star, 
+  Droplet, 
+  DollarSign, 
+  Calendar, 
+  ShieldCheck, 
+  Users, 
+  BookOpen, 
+  TrendingUp,
+  MessageCircle,
+  Menu,
+  X,
+  Instagram,
+  Facebook,
+  Linkedin,
+  ArrowRight
+} from 'lucide-react';
+
+// --- Components ---
+
+// Button Component mimicking the gradient style
+const Button = ({ children, className = "", variant = "primary" }) => {
+  const baseStyle = "font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center gap-2";
+  const variants = {
+    primary: "bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white shadow-blue-500/30",
+    secondary: "bg-transparent border border-gray-600 hover:border-blue-500 text-white hover:text-blue-400",
+    white: "bg-white text-blue-900 hover:bg-gray-100"
+  };
+
+  return (
+    <button className={`${baseStyle} ${variants[variant]} ${className}`}>
+      {children}
+    </button>
+  );
+};
+
+// Section Container
+const Section = ({ children, className = "", id = "" }) => (
+  <section id={id} className={`relative py-20 px-4 md:px-0 ${className}`}>
+    <div className="max-w-6xl mx-auto relative z-10">
+      {children}
+    </div>
+  </section>
+);
+
+// FAQ Item
+const FaqItem = ({ question, answer }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <div className="border-b border-gray-800 last:border-0">
+      <button 
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full py-6 flex justify-between items-center text-left focus:outline-none group"
+      >
+        <span className="text-lg font-medium text-gray-200 group-hover:text-blue-400 transition-colors">{question}</span>
+        {isOpen ? <ChevronUp className="text-blue-500" /> : <ChevronDown className="text-gray-500 group-hover:text-blue-400" />}
+      </button>
+      <div className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-96 opacity-100 pb-6' : 'max-h-0 opacity-0'}`}>
+        <p className="text-gray-400 leading-relaxed">{answer}</p>
+      </div>
+    </div>
+  );
+};
+
+// Testimonial Card
+const TestimonialCard = ({ name, role, result, image, text }) => (
+  <div className="bg-[#111420] border border-gray-800 p-6 rounded-2xl hover:border-blue-500/50 transition-colors duration-300">
+    <div className="flex items-center gap-4 mb-4">
+      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-white font-bold text-xl">
+        {name.charAt(0)}
+      </div>
+      <div>
+        <h4 className="text-white font-bold">{name}</h4>
+        <p className="text-sm text-gray-400">{role}</p>
+      </div>
+    </div>
+    <div className="flex gap-1 mb-3">
+      {[...Array(5)].map((_, i) => (
+        <Star key={i} size={14} className="fill-yellow-500 text-yellow-500" />
+      ))}
+    </div>
+    <p className="text-gray-300 text-sm mb-4">"{text}"</p>
+    <div className="bg-blue-900/20 text-blue-300 text-xs font-bold px-3 py-1 rounded-full inline-block">
+      {result}
+    </div>
+  </div>
+);
+
+// --- Main Application ---
+
+export default function App() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-[#05060B] text-gray-100 font-sans selection:bg-blue-500 selection:text-white overflow-x-hidden">
+      
+      {/* Background Gradients */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-blue-900/10 blur-[120px] rounded-full" />
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-cyan-900/5 blur-[100px] rounded-full" />
+      </div>
+
+      {/* Navbar */}
+      <nav className="fixed w-full z-50 bg-[#05060B]/80 backdrop-blur-md border-b border-gray-800">
+        <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+              <Droplet className="text-white w-5 h-5" />
+            </div>
+            <span className="font-bold text-xl tracking-tight">Limpa<span className="text-blue-500">Pro</span></span>
+          </div>
+          
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+            <a href="#beneficios" className="hover:text-white transition-colors">O Método</a>
+            <a href="#bonus" className="hover:text-white transition-colors">Bônus</a>
+            <a href="#depoimentos" className="hover:text-white transition-colors">Resultados</a>
+            <a href="#faq" className="hover:text-white transition-colors">Dúvidas</a>
+            <Button className="py-2 px-5 text-sm">Comprar Agora</Button>
+          </div>
+
+          <button className="md:hidden text-gray-300" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            {mobileMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+        
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-[#0B0D17] border-b border-gray-800 p-6 flex flex-col gap-4">
+            <a href="#beneficios" className="text-gray-300" onClick={() => setMobileMenuOpen(false)}>O Método</a>
+            <a href="#bonus" className="text-gray-300" onClick={() => setMobileMenuOpen(false)}>Bônus</a>
+            <Button className="w-full justify-center">Comprar Agora</Button>
+          </div>
+        )}
+      </nav>
+
+      {/* 1. Hero Section */}
+      <Section className="pt-32 pb-16 text-center">
+        <div className="flex justify-center mb-8">
+          <div className="bg-gradient-to-b from-blue-900/50 to-transparent p-4 rounded-full animate-bounce-slow">
+            <img 
+              src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" 
+              alt="Mascote" 
+              className="w-20 h-20 drop-shadow-[0_0_15px_rgba(59,130,246,0.5)] invert brightness-0 filter" 
+              style={{filter: 'invert(1) drop-shadow(0 0 10px #3b82f6)'}} 
+            />
+          </div>
+        </div>
+        
+        <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+          Aprenda a limpar piscinas <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+            do zero ao avançado
+          </span>
+          <br /> e fature até R$10 mil/mês
+        </h1>
+        
+        <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+          Domine uma profissão simples, lucrativa e com alta demanda — mesmo que você nunca tenha tratado uma piscina na vida.
+        </p>
+        
+        <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+          <Button className="w-full md:w-auto text-lg px-10 py-4">
+            Quero garantir meu eBook com desconto
+          </Button>
+          <p className="text-sm text-gray-500 mt-2 md:mt-0">
+            <span className="text-green-500 mr-2">●</span> Oferta por tempo limitado
+          </p>
+        </div>
+
+        <div className="mt-16 relative">
+          <div className="absolute inset-0 bg-blue-500/20 blur-[100px] rounded-full h-1/2 w-3/4 mx-auto top-1/2 -translate-y-1/2"></div>
+          {/* Placeholder for Hero Image - mimicking a dashboard or book preview */}
+          <div className="relative mx-auto max-w-4xl bg-[#0F111A] rounded-xl border border-gray-800 shadow-2xl overflow-hidden aspect-video flex items-center justify-center group">
+             <div className="absolute inset-0 bg-gradient-to-t from-[#05060B] via-transparent to-transparent opacity-80 z-10"></div>
+             <div className="text-center z-0 opacity-40 group-hover:opacity-60 transition-opacity">
+                <BookOpen size={80} className="mx-auto mb-4 text-blue-500" />
+                <h3 className="text-2xl font-bold text-gray-300">Preview do Conteúdo</h3>
+                <p className="text-gray-500">Imagem ilustrativa do eBook e Painel de Controle</p>
+             </div>
+             {/* Abstract UI elements to mimic software interface in original */}
+             <div className="absolute top-4 left-4 right-4 h-8 bg-gray-800/50 rounded flex items-center px-3 gap-2">
+                <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div className="w-3 h-3 rounded-full bg-green-500"></div>
+             </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* 2. Seção de Possibilidades (Replicating the Central Phone + Side Cards Layout) */}
+      <Section id="beneficios" className="py-24 bg-[#08090F]">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Desbloqueie novas <span className="text-blue-400">possibilidades</span> de renda
+          </h2>
+          <p className="text-gray-400">Tudo o que você precisa para se tornar um profissional completo.</p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+          
+          {/* Left Column */}
+          <div className="space-y-6">
+            <div className="bg-[#111420] p-6 rounded-xl border border-gray-800 hover:border-blue-500/50 transition-colors">
+              <div className="w-10 h-10 bg-blue-900/30 rounded-lg flex items-center justify-center mb-4 text-blue-400">
+                <TrendingUp size={20} />
+              </div>
+              <h3 className="text-white font-bold mb-2">Profissão Lucrativa</h3>
+              <p className="text-sm text-gray-400">Aprenda a cobrar corretamente e escalar seus ganhos até R$ 10.000/mês.</p>
+            </div>
+            
+            <div className="bg-[#111420] p-6 rounded-xl border border-gray-800 hover:border-blue-500/50 transition-colors">
+              <div className="w-10 h-10 bg-green-900/30 rounded-lg flex items-center justify-center mb-4 text-green-400">
+                <ShieldCheck size={20} />
+              </div>
+              <h3 className="text-white font-bold mb-2">Tratamentos Químicos</h3>
+              <p className="text-sm text-gray-400">Domine alcalinidade, pH e cloro para nunca deixar a água verde.</p>
+            </div>
+
+             <div className="bg-[#111420] p-6 rounded-xl border border-gray-800 hover:border-blue-500/50 transition-colors">
+              <div className="w-10 h-10 bg-purple-900/30 rounded-lg flex items-center justify-center mb-4 text-purple-400">
+                <Users size={20} />
+              </div>
+              <h3 className="text-white font-bold mb-2">Fidelização</h3>
+              <p className="text-sm text-gray-400">Técnicas de atendimento para manter clientes pagando todo mês.</p>
+            </div>
+          </div>
+
+          {/* Center Column - Phone/Mockup */}
+          <div className="relative h-[500px] flex items-center justify-center">
+            {/* Glowing effect behind phone */}
+            <div className="absolute inset-0 bg-blue-500/20 blur-3xl rounded-full"></div>
+            
+            {/* Phone Mockup */}
+            <div className="relative z-10 w-full max-w-[280px] h-[520px] bg-gray-900 rounded-[3rem] border-8 border-gray-800 shadow-2xl overflow-hidden flex flex-col">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-800 rounded-b-xl z-20"></div>
+              
+              {/* Screen Content */}
+              <div className="flex-1 bg-[#0F111A] p-4 pt-10 overflow-y-auto hide-scrollbar">
+                <div className="bg-blue-600 rounded-xl p-4 mb-4 text-white shadow-lg shadow-blue-900/20">
+                    <p className="text-xs opacity-80">Faturamento Mensal</p>
+                    <h3 className="text-2xl font-bold">R$ 10.450,00</h3>
+                    <div className="mt-2 text-xs bg-white/20 inline-block px-2 py-1 rounded">+15% este mês</div>
+                </div>
+
+                <div className="space-y-3">
+                    <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">Próximos Serviços</p>
+                    {[1, 2, 3, 4].map((i) => (
+                        <div key={i} className="bg-gray-800/50 p-3 rounded-lg border border-gray-700 flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-full bg-blue-900/50 flex items-center justify-center text-blue-400 text-xs font-bold">P{i}</div>
+                            <div>
+                                <p className="text-xs text-gray-300 font-bold">Residência {String.fromCharCode(64+i)}</p>
+                                <p className="text-[10px] text-gray-500">Limpeza Completa • 09:00</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column */}
+          <div className="space-y-6">
+            <div className="bg-[#111420] p-6 rounded-xl border border-gray-800 hover:border-blue-500/50 transition-colors">
+               <div className="w-10 h-10 bg-cyan-900/30 rounded-lg flex items-center justify-center mb-4 text-cyan-400">
+                <Droplet size={20} />
+              </div>
+              <h3 className="text-white font-bold mb-2">Equipamentos</h3>
+              <p className="text-sm text-gray-400">Guia ilustrado de todos os equipamentos necessários para começar.</p>
+            </div>
+
+            <div className="bg-[#111420] p-6 rounded-xl border border-gray-800 hover:border-blue-500/50 transition-colors">
+               <div className="w-10 h-10 bg-orange-900/30 rounded-lg flex items-center justify-center mb-4 text-orange-400">
+                <DollarSign size={20} />
+              </div>
+              <h3 className="text-white font-bold mb-2">Montar Negócio</h3>
+              <p className="text-sm text-gray-400">Passo a passo para formalizar e organizar sua empresa de limpeza.</p>
+            </div>
+
+            <div className="bg-[#111420] p-6 rounded-xl border border-gray-800 hover:border-blue-500/50 transition-colors">
+               <div className="w-10 h-10 bg-red-900/30 rounded-lg flex items-center justify-center mb-4 text-red-400">
+                <Check size={20} />
+              </div>
+              <h3 className="text-white font-bold mb-2">Checklists</h3>
+              <p className="text-sm text-gray-400">Listas de verificação para não esquecer nenhum passo na casa do cliente.</p>
+            </div>
+          </div>
+
+        </div>
+      </Section>
+
+      {/* 4. Pricing / Offer Section (Replicating the dark glowing card) */}
+      <Section className="py-20 text-center">
+        <div className="max-w-md mx-auto relative group">
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-2xl blur-xl opacity-40 group-hover:opacity-60 transition-opacity"></div>
+          <div className="relative bg-[#0F111A] border border-gray-700 rounded-2xl p-10 overflow-hidden">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-blue-600 px-4 py-1 rounded-b-lg text-xs font-bold uppercase tracking-widest text-white shadow-lg">
+                Oferta Especial
+            </div>
+
+            <p className="text-gray-400 mt-4 text-sm line-through">De R$ 197,00</p>
+            <div className="flex justify-center items-baseline gap-1 mt-2 mb-6">
+                <span className="text-lg text-gray-400">por</span>
+                <span className="text-5xl font-bold text-white tracking-tighter">R$ 47</span>
+                <span className="text-lg text-gray-400">à vista</span>
+            </div>
+
+            <ul className="text-left space-y-3 mb-8 text-gray-300 text-sm">
+                <li className="flex items-center gap-2"><Check size={16} className="text-green-500" /> Acesso imediato ao eBook</li>
+                <li className="flex items-center gap-2"><Check size={16} className="text-green-500" /> 3 Bônus Exclusivos</li>
+                <li className="flex items-center gap-2"><Check size={16} className="text-green-500" /> Garantia de 7 dias</li>
+                <li className="flex items-center gap-2"><Check size={16} className="text-green-500" /> Acesso Vitalício</li>
+            </ul>
+
+            <Button className="w-full shadow-blue-900/50 hover:shadow-blue-600/50">
+                Comprar Agora
+            </Button>
+            <p className="text-xs text-gray-500 mt-4">Pagamento 100% seguro via Hotmart</p>
+          </div>
+
+          {/* Arrows mimicking carousel nav in original */}
+          <div className="absolute top-1/2 -left-12 text-gray-600 hover:text-white cursor-pointer hidden md:block"><ArrowRight className="rotate-180"/></div>
+          <div className="absolute top-1/2 -right-12 text-gray-600 hover:text-white cursor-pointer hidden md:block"><ArrowRight /></div>
+        </div>
+      </Section>
+
+      {/* 5. Bonus Section & 3. Cards Demonstrativos (Combined layout style) */}
+      <Section id="bonus" className="py-20 bg-[#08090F]">
+        <div className="text-center mb-16">
+            <p className="text-blue-500 font-semibold mb-2">E mais...</p>
+            <h2 className="text-3xl md:text-4xl font-bold">
+                Adquirindo o eBook hoje <br />
+                você ganha <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-white">3 Bônus Exclusivos</span>
+            </h2>
+        </div>
+
+        {/* The Grid of 3 Cards mimicking "Live Chat integrado" section */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            {/* Card 1 */}
+            <div className="group bg-[#111420] border border-gray-800 rounded-xl overflow-hidden hover:border-blue-500 transition-all duration-300">
+                {/* Fake header mimicking browser window/app header */}
+                <div className="bg-[#1A1F2E] p-3 border-b border-gray-800 flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-red-500"></div>
+                    <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
+                    <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                    <div className="ml-auto bg-gray-700/50 px-2 py-0.5 rounded text-[10px] text-gray-400">Spreadsheet.xlsx</div>
+                </div>
+                {/* Content Area */}
+                <div className="p-6 h-48 bg-gray-900/50 flex flex-col items-center justify-center border-b border-gray-800 relative overflow-hidden">
+                     {/* Abstract representation of spreadsheet */}
+                     <div className="w-full h-full opacity-30 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:14px_24px]"></div>
+                     <div className="absolute inset-0 flex items-center justify-center">
+                        <DollarSign size={48} className="text-green-500 drop-shadow-[0_0_10px_rgba(34,197,94,0.5)]" />
+                     </div>
+                </div>
+                <div className="p-6">
+                    <h3 className="text-lg font-bold text-white mb-2">Bônus 1: Planilha de Orçamento</h3>
+                    <p className="text-sm text-gray-400">Nunca mais tenha prejuízo. Saiba exatamente quanto cobrar por tamanho de piscina e produtos gastos.</p>
+                </div>
+            </div>
+
+            {/* Card 2 */}
+            <div className="group bg-[#111420] border border-gray-800 rounded-xl overflow-hidden hover:border-blue-500 transition-all duration-300">
+                <div className="bg-[#1A1F2E] p-3 border-b border-gray-800 flex items-center gap-2">
+                     <div className="w-2 h-2 rounded-full bg-red-500"></div>
+                    <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
+                    <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                    <div className="ml-auto bg-gray-700/50 px-2 py-0.5 rounded text-[10px] text-gray-400">Products_List.pdf</div>
+                </div>
+                <div className="p-6 h-48 bg-gray-900/50 flex flex-col items-center justify-center border-b border-gray-800 relative">
+                     <div className="absolute inset-0 bg-blue-900/10"></div>
+                     <Droplet size={48} className="text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]" />
+                </div>
+                <div className="p-6">
+                    <h3 className="text-lg font-bold text-white mb-2">Bônus 2: Lista de Produtos</h3>
+                    <p className="text-sm text-gray-400">Lista completa dos melhores produtos químicos e fornecedores com o melhor custo-benefício.</p>
+                </div>
+            </div>
+
+            {/* Card 3 */}
+            <div className="group bg-[#111420] border border-gray-800 rounded-xl overflow-hidden hover:border-blue-500 transition-all duration-300">
+                <div className="bg-[#1A1F2E] p-3 border-b border-gray-800 flex items-center gap-2">
+                     <div className="w-2 h-2 rounded-full bg-red-500"></div>
+                    <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
+                    <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                    <div className="ml-auto bg-gray-700/50 px-2 py-0.5 rounded text-[10px] text-gray-400">Support_WhatsApp.app</div>
+                </div>
+                <div className="p-6 h-48 bg-gray-900/50 flex flex-col items-center justify-center border-b border-gray-800 relative">
+                     <div className="absolute inset-0 bg-green-900/10"></div>
+                     <MessageCircle size={48} className="text-green-400 drop-shadow-[0_0_10px_rgba(74,222,128,0.5)]" />
+                </div>
+                <div className="p-6">
+                    <h3 className="text-lg font-bold text-white mb-2">Bônus 3: Suporte WhatsApp</h3>
+                    <p className="text-sm text-gray-400">Acesso direto para tirar dúvidas sobre manutenção, química e problemas difíceis.</p>
+                </div>
+            </div>
+
+        </div>
+      </Section>
+
+      {/* 7. Lista de Tudo que Ganha (3 Columns Checklist) */}
+      <Section className="py-20">
+        <h2 className="text-3xl font-bold text-center mb-12">Tudo o que você ganha com o <span className="text-gray-400">Manual Pro</span></h2>
+        
+        <div className="bg-[#0F111A] border border-gray-800 rounded-2xl p-8 grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-gray-800">
+            
+            {/* Column 1 */}
+            <div className="space-y-4 pt-4 md:pt-0">
+                <h4 className="font-bold text-white mb-4">Técnica</h4>
+                <ul className="space-y-3">
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Manual completo de limpeza</li>
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Tratamento de Choque</li>
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Controle de pH e Alcalinidade</li>
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Limpeza física (aspiração)</li>
+                </ul>
+            </div>
+
+            {/* Column 2 */}
+            <div className="space-y-4 pt-8 md:pt-0 md:pl-8">
+                <h4 className="font-bold text-white mb-4">Negócios</h4>
+                <ul className="space-y-3">
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Como conseguir clientes</li>
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Modelo de Contrato</li>
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Precificação correta</li>
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Marketing local</li>
+                </ul>
+            </div>
+
+            {/* Column 3 */}
+            <div className="space-y-4 pt-8 md:pt-0 md:pl-8">
+                <h4 className="font-bold text-white mb-4">Extras</h4>
+                <ul className="space-y-3">
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Suporte via WhatsApp</li>
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Planilhas Editáveis</li>
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Atualizações vitalícias</li>
+                    <li className="flex gap-2 text-sm text-gray-400"><Check size={16} className="text-blue-500" /> Acesso offline (PDF)</li>
+                </ul>
+            </div>
+        </div>
+      </Section>
+
+      {/* 8. Resultados / Depoimentos (Star Rating + Cards) */}
+      <Section id="depoimentos" className="py-20 text-center">
+        <div className="mb-12">
+            <div className="flex justify-center gap-2 mb-4">
+                {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={40} className="fill-blue-500 text-blue-500 drop-shadow-[0_0_8px_rgba(59,130,246,0.6)]" />
+                ))}
+            </div>
+            <h2 className="text-3xl font-bold">
+                Gerar mais <span className="text-blue-500">resultados</span> <br />
+                é o nosso principal diferencial
+            </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <TestimonialCard 
+                name="Carlos Eduardo" 
+                role="Limpador Iniciante" 
+                text="Comecei do zero, só com o manual. No primeiro mês fechei 5 clientes e já paguei o investimento mil vezes." 
+                result="+R$ 2.500/mês"
+            />
+            <TestimonialCard 
+                name="Roberto Silva" 
+                role="Ex-Pedreiro" 
+                text="A melhor decisão foi mudar de área. Trabalho menos, ganho mais e tenho tempo pra família. O guia é muito prático." 
+                result="+R$ 6.000/mês"
+            />
+            <TestimonialCard 
+                name="Marcelo Souza" 
+                role="Empresário" 
+                text="Já tinha empresa mas não sabia treinar funcionários. Usei o eBook para treinar minha equipe. Otimizou muito." 
+                result="Equipe Treinada"
+            />
+        </div>
+      </Section>
+
+      {/* 9. FAQ */}
+      <Section id="faq" className="py-20 bg-[#08090F]">
+        <h2 className="text-3xl font-bold text-center mb-12">Dúvidas Frequentes</h2>
+        <div className="max-w-3xl mx-auto space-y-2">
+            <FaqItem 
+                question="O eBook serve para quem nunca limpou piscina?" 
+                answer="Sim! O material foi desenvolvido pensando exatamente em quem está começando do zero. Explicamos cada produto e cada equipamento detalhadamente." 
+            />
+            <FaqItem 
+                question="Preciso de muito dinheiro para começar?" 
+                answer="Não. No módulo de equipamentos, ensinamos o que é essencial para começar gastando pouco e o que você pode comprar depois com o lucro dos primeiros clientes." 
+            />
+            <FaqItem 
+                question="Como recebo o material?" 
+                answer="Assim que o pagamento for confirmado, você recebe um e-mail da Hotmart com o link para baixar o eBook e acessar os bônus imediatamente." 
+            />
+            <FaqItem 
+                question="E se eu não gostar?" 
+                answer="Você tem 7 dias de garantia incondicional. Se achar que não é para você, devolvemos 100% do seu dinheiro sem perguntas." 
+            />
+        </div>
+      </Section>
+
+      {/* 10. Final CTA (Bottom Section with Mascot) */}
+      <Section className="py-24 relative overflow-hidden">
+        {/* Background Gradient similar to reference footer CTA */}
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-900/40 to-cyan-900/20 rounded-3xl mx-4 md:mx-0"></div>
+        
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div className="text-left pl-8 md:pl-12">
+                <h2 className="text-3xl md:text-5xl font-bold mb-6">
+                    Aproveite o preço promocional e gere <span className="text-blue-400">lucros recorrentes</span>
+                </h2>
+                <p className="text-gray-300 mb-8 text-lg">
+                    Não perca a oportunidade de entrar em um mercado com pouca concorrência e alta demanda.
+                </p>
+                <Button className="py-4 px-10 text-lg shadow-blue-500/50">
+                    Quero Começar Agora
+                </Button>
+                <p className="text-sm text-gray-500 mt-4">Compra segura e garantia de 7 dias.</p>
+            </div>
+            
+            <div className="flex justify-center md:justify-end pr-8">
+                 {/* Replicating the mascot bubble style */}
+                 <div className="relative animate-float">
+                     <div className="absolute inset-0 bg-blue-500 blur-3xl opacity-30 rounded-full"></div>
+                     <img 
+                        src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" 
+                        alt="Mascote Piscina" 
+                        className="relative w-64 h-64 md:w-80 md:h-80 object-contain drop-shadow-2xl filter brightness-110 saturate-150"
+                        style={{ filter: 'invert(0.9) hue-rotate(180deg) brightness(1.2)' }} // Styling the icon to look cooler/blue
+                     />
+                 </div>
+            </div>
+        </div>
+      </Section>
+
+      {/* 11. Footer */}
+      <footer className="bg-black py-16 border-t border-gray-900 text-sm text-gray-400">
+        <div className="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="col-span-2 md:col-span-1">
+                <div className="flex items-center gap-2 mb-4">
+                    <div className="w-6 h-6 bg-blue-600 rounded flex items-center justify-center">
+                        <Droplet className="text-white w-4 h-4" />
+                    </div>
+                    <span className="font-bold text-white text-lg">LimpaPro</span>
+                </div>
+                <p className="mb-4">Ensinando a profissão do futuro com liberdade financeira.</p>
+                <div className="flex gap-4">
+                    <Instagram size={20} className="hover:text-white cursor-pointer" />
+                    <Facebook size={20} className="hover:text-white cursor-pointer" />
+                    <Linkedin size={20} className="hover:text-white cursor-pointer" />
+                </div>
+            </div>
+            
+            <div>
+                <h4 className="font-bold text-white mb-4">Links Rápidos</h4>
+                <ul className="space-y-2">
+                    <li><a href="#" className="hover:text-blue-400">Home</a></li>
+                    <li><a href="#beneficios" className="hover:text-blue-400">Benefícios</a></li>
+                    <li><a href="#depoimentos" className="hover:text-blue-400">Depoimentos</a></li>
+                    <li><a href="#faq" className="hover:text-blue-400">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 className="font-bold text-white mb-4">Legal</h4>
+                <ul className="space-y-2">
+                    <li><a href="#" className="hover:text-blue-400">Termos de Uso</a></li>
+                    <li><a href="#" className="hover:text-blue-400">Políticas de Privacidade</a></li>
+                    <li><a href="#" className="hover:text-blue-400">Contato</a></li>
+                </ul>
+            </div>
+
+             <div>
+                <h4 className="font-bold text-white mb-4">Contato</h4>
+                <ul className="space-y-2">
+                    <li>suporte@limpapro.com.br</li>
+                    <li>São Paulo, SP</li>
+                    <li className="text-xs mt-4">© 2024 Profissão Limpeza de Piscinas™. Todos os direitos reservados.</li>
+                </ul>
+            </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
